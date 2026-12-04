@@ -72,7 +72,13 @@ input:focus,select:focus{outline:0;border-color:var(--accent);background:#fff}
 .card.best .del{background:#fff}
 .card.best .save{display:block;order:1;width:100%;font-size:14px;font-weight:700;background:rgba(0,0,0,.16);border-radius:8px;padding:4px 8px;text-align:center;word-break:keep-all}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;font-size:12px;color:var(--sub)}
+.about{margin-top:40px;background:var(--card);border-radius:16px;padding:20px 18px;font-size:14px;word-break:keep-all}
+.about h2{font-size:18px;margin-bottom:8px}
+.about p+h2{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.about h3{font-size:14px;color:var(--accent);margin:16px 0 4px}
+.about p{margin-top:6px;color:#4e5968}
+.about .formula{background:var(--goodbg);color:var(--text);font-weight:700;border-radius:10px;padding:10px 12px;margin:10px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font-size:12px;color:var(--sub)}
 .foot button{text-decoration:underline;font-size:13px}
 .foot a{color:inherit}
 </style>
@@ -104,6 +110,26 @@ input:focus,select:focus{outline:0;border-color:var(--accent);background:#fff}
   </div>
   <div id="list"></div>
   <button type="button" class="add" id="add">+ 상품 추가</button>
+  <section class="about">
+    <h2>단위 가격 계산기란?</h2>
+    <p>용량이나 개수가 다른 상품은 가격표만 봐서는 어느 쪽이 싼지 알기 어려워요. 단위 가격 계산기는 <b>100g당, 100ml당, 1개당 가격</b>으로 바꿔서 같은 기준으로 비교해 줘요.</p>
+    <p class="formula">단위 가격 = (결제 금액 + 배송비) ÷ 받는 총량 × 기준량</p>
+    <p>예를 들어 500ml 2개에 3,900원이면 100ml당 390원, 1.2L에 4,500원이면 100ml당 375원이라 뒤의 상품이 더 싸요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>100g당 가격은 어떻게 계산하나요?</h3>
+    <p>가격을 총 무게(g)로 나눈 뒤 100을 곱해요. 300g에 6,000원이면 100g당 2,000원이에요.</p>
+    <h3>1+1, 2+1 행사는 어떻게 반영되나요?</h3>
+    <p>1+1은 1개 값에 2개, 2+1은 2개 값에 3개를 받는 것으로 계산해요. 가격 칸에는 상품 하나의 표시 가격을 넣어 주세요.</p>
+    <h3>쿠팡 같은 온라인 상품과도 비교할 수 있나요?</h3>
+    <p>네. 배송비 칸에 금액을 넣으면 결제 금액에 한 번 더해서 계산해요. 무료배송이면 비워 두세요.</p>
+    <h3>묶음 상품은 어떻게 넣나요?</h3>
+    <p>가격에는 묶음 전체 가격, 한 개의 양에는 낱개 하나의 양, 묶음 수에는 개수를 넣어요.</p>
+    <h3>휴지나 물티슈도 비교할 수 있나요?</h3>
+    <p>위에서 <b>개수</b>를 고르고 매나 롤을 선택하면 1매당, 1롤당 가격으로 비교해요. 롤 길이나 두께 차이는 반영하지 않아요.</p>
+    <h3>입력한 내용이 저장되거나 전송되나요?</h3>
+    <p>아니요. 계산은 내 기기에서만 하고, 새로고침하면 사라져요.</p>
+  </section>
   <div class="foot">
     <button type="button" id="reset">처음부터</button>
     <span>Made by <a href="https://github.com/jihoisworking">jihoisworking</a> · crib #3</span>
