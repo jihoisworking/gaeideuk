@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개이득 - 단위 가격 비교</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 12a4 4 0 0 1 4-4h20a6 6 0 0 1 4 2l19 19a6 6 0 0 1 0 8L37 55a6 6 0 0 1-8 0L10 36a6 6 0 0 1-2-4z' fill='%230b7f72'/%3E%3Ccircle cx='19' cy='19' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f2f4f6;--card:#fff;--text:#191f28;--sub:#6b7684;--field:#f2f4f6;--line:#e5e8eb;--accent:#0b7f72;--good:#05915a;--goodbg:#e6f7ef;--label:#0b7f72;--pop:#e8590c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:34px 12px calc(56px + env(safe-area-inset-bottom))}
+header{text-align:center;margin-bottom:20px}
+h1{display:flex;align-items:center;justify-content:center;gap:8px}
+.tag{width:46px;height:46px;transform:rotate(-8deg);filter:drop-shadow(0 4px 6px rgba(11,127,114,.28))}
+.word{font-size:42px;font-weight:900;letter-spacing:-2px;line-height:1.1}
+.word em{font-style:normal;color:var(--accent)}
+.slogan{margin-top:4px;font-size:16px;font-weight:800;letter-spacing:-.4px;color:var(--pop);word-break:keep-all}
+.slogan span{display:inline-block;color:var(--text);background:linear-gradient(transparent 62%,#ffe3d6 62%);padding:0 2px}
+.intro{background:var(--goodbg);border-radius:12px;padding:11px 12px;margin-bottom:20px;font-size:13.5px;line-height:1.45;text-align:center;word-break:keep-all}
+.intro b{display:block;margin-top:3px;color:var(--accent)}
+.seg{display:flex;gap:4px;background:#e5e8eb;border-radius:12px;padding:3px;margin-bottom:8px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.seg button{flex:1;padding:6px 4px;border-radius:9px;color:var(--sub);font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:var(--card);border-radius:16px;padding:10px;margin-bottom:8px;border:4px solid transparent}
+.card.best{border-color:#10b981;background:#f3fdf8;animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 4px rgba(16,185,129,.35),0 0 0 0 rgba(16,185,129,.35)}
+  50%{box-shadow:0 0 20px 4px rgba(16,185,129,.65),0 0 0 3px rgba(16,185,129,.2);border-color:#34d399}
+}
+@media (prefers-reduced-motion:reduce){.card.best{animation:none;box-shadow:0 0 14px rgba(16,185,129,.55)}}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:28px;margin-bottom:6px}
+.head b{font-size:17px;margin-left:2px}
+.badge{font-size:12px;font-weight:700;color:var(--good);background:var(--goodbg);border-radius:7px;padding:1px 7px;white-space:nowrap}
+.badge:empty,[hidden]{display:none!important}
+.card:not(.best) .badge{color:var(--sub);background:var(--field)}
+.per{margin-left:auto;font-weight:800;font-size:15px;white-space:nowrap}
+.del{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#ffe3e3;color:#d6333f}
+.del svg{width:14px;height:14px;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+label{display:block;font-size:12px;font-weight:700;color:var(--label);margin:0 0 2px 2px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.45fr) minmax(0,.6fr);gap:6px}
+input,select{width:100%;min-width:0;height:42px;font:inherit;font-size:16px;color:var(--text);background:var(--field);border:2px solid transparent;border-radius:10px;padding:0 8px}
+input:focus,select:focus{outline:0;border-color:var(--accent);background:#fff}
+.size{display:flex;gap:4px}
+.size select{width:58px;flex:none;padding:0 2px}
+.extra{display:flex;gap:6px;margin-top:6px}
+.promo{display:flex;gap:4px;flex:1.5}
+.promo button{flex:1;height:36px;border-radius:9px;background:var(--field);color:var(--sub);font-size:13px}
+.promo button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:700}
+.ship{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.ship label{margin:0}
+.ship input{height:36px}
+.add{width:100%;padding:9px;border-radius:12px;border:2px dashed #c9cfd6;color:var(--sub);font-weight:700}
+.win,.save{display:none}
+.card.best .head{background:var(--good);color:#fff;margin:-10px -10px 8px;padding:8px 10px;border-radius:12px 12px 0 0}
+.card.best .win{display:inline;font-size:20px;font-weight:900;letter-spacing:-.5px}
+.card.best .per{color:#fff}
+.card.best .del{background:#fff}
+.card.best .save{display:block;order:1;width:100%;font-size:14px;font-weight:700;background:rgba(0,0,0,.16);border-radius:8px;padding:4px 8px;text-align:center;word-break:keep-all}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;font-size:12px;color:var(--sub)}
+.foot button{text-decoration:underline;font-size:13px}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>
+      <svg class="tag" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 12a4 4 0 0 1 4-4h20a6 6 0 0 1 4.2 1.8l19 19a6 6 0 0 1 0 8.4l-18 18a6 6 0 0 1-8.4 0l-19-19A6 6 0 0 1 8 32z" fill="#0b7f72"/>
+        <circle cx="19" cy="19" r="4.5" fill="#fff"/>
+        <path d="M23 34l4.5 13L33 36l5.5 11L43 34M22 39h22" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="word">개<em>이득</em></span>
+    </h1>
+    <p class="slogan">뭐가 더 싸? <span>가격과 양만 넣어요</span></p>
+  </header>
+  <p class="intro">물건을 사려는데 종류는 너무 많고 구성도 다양해서, 가격 비교가 한눈에 쉽지 않을 때가 있죠?<b>그럴 때 쓰는 간단한 가격 비교 계산기!</b></p>
+  <p class="sr" id="result" aria-live="polite"></p>
+  <div class="seg" id="kind">
+    <button type="button" data-kind="volume" aria-pressed="true">용량</button>
+    <button type="button" data-kind="weight" aria-pressed="false">무게</button>
+    <button type="button" data-kind="count" aria-pressed="false">개수</button>
+  </div>
+  <div class="seg" id="countUnit" hidden>
+    <button type="button" data-unit="개" aria-pressed="true">개</button>
+    <button type="button" data-unit="매" aria-pressed="false">매</button>
+    <button type="button" data-unit="롤" aria-pressed="false">롤</button>
+  </div>
+  <div id="list"></div>
+  <button type="button" class="add" id="add">+ 상품 추가</button>
+  <div class="foot">
+    <button type="button" id="reset">처음부터</button>
+    <span>Made by <a href="https://github.com/jihoisworking">jihoisworking</a> · crib #3</span>
+  </div>
+</main>
+<script>
+const UNITS = { volume: { ml: 1, L: 1000 }, weight: { g: 1, kg: 1000 }, count: { '개': 1, '매': 1, '롤': 1 } };
+const BASE = { volume: 100, weight: 100, count: 1 };
+// [how many you pay for, how many you get]
+const PROMO = { none: [1, 1], '1+1': [1, 2], '2+1': [2, 3] };
+
+let kind = 'volume', countUnit = '개', items = [], nextId = 1;
+
+function parseNum(str) {
+  const s = String(str).replace(/[,\s]/g, '');
+  return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+
+function compare(list, k) {
+  const rows = [];
+  list.forEach((it, index) => {
+    const price = parseNum(it.price), size = parseNum(it.size), qty = parseNum(it.qty);
+    const mult = k === 'count' ? 1 : UNITS[k][it.unit];
+    const ship = String(it.ship || '').trim() ? parseNum(it.ship) : 0;
+    if (!(price > 0 && size > 0 && qty > 0 && mult && ship >= 0)) return;
+    const [pay, get] = PROMO[it.promo];
+    rows.push({ index, per: (price * pay + ship) / (get * size * mult * qty) * BASE[k] });
+  });
+  rows.sort((a, b) => a.per - b.per);
+  rows.forEach(r => {
+    const same = Math.abs(r.per - rows[0].per) <= rows[0].per * 1e-9;
+    r.best = same;
+    r.diffPct = same ? 0 : (r.per - rows[0].per) / rows[0].per * 100;
+  });
+  return rows;
+}
+
+const money = n => n.toLocaleString('ko-KR', { maximumFractionDigits: n < 10 ? 2 : n < 100 ? 1 : 0 }) + '원';
+const baseLabel = () => kind === 'volume' ? '100ml당' : kind === 'weight' ? '100g당' : '1' + countUnit + '당';
+const saved = n => n < 0.01 ? '1원 미만' : money(n);
+const pct = n => n < 1 ? '1% 미만' : Math.round(n).toLocaleString('ko-KR') + '%';
+const letter = i => i < 26 ? String.fromCharCode(65 + i) : String(i + 1);
+
+const $ = id => document.getElementById(id);
+const newItem = () => ({ id: nextId++, price: '', size: '', unit: Object.keys(UNITS[kind])[0], qty: '1', promo: 'none', ship: '' });
+
+function cardHtml(it, i) {
+  const unit = kind === 'count'
+    ? ''
+    : `<select data-f="unit" aria-label="단위">${Object.keys(UNITS[kind]).map(u => `<option${u === it.unit ? ' selected' : ''}>${u}</option>`).join('')}</select>`;
+  const sizeLabel = kind === 'count' ? `한 묶음에 몇 ${countUnit}` : '한 개의 양';
+  return `<section class="card" data-id="${it.id}">
+    <div class="head"><b>${letter(i)}</b><span class="win">개이득!</span><span class="badge"></span><span class="per"></span>${items.length > 2 ? `<button type="button" class="del" aria-label="${letter(i)} 삭제"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>` : ''}<span class="save"></span></div>
+    <div class="fields">
+      <div><label for="p${it.id}">가격 (원)</label><input id="p${it.id}" data-f="price" inputmode="numeric" autocomplete="off" placeholder="3,900"></div>
+      <div><label for="s${it.id}">${sizeLabel}</label><div class="size"><input id="s${it.id}" data-f="size" inputmode="decimal" autocomplete="off" placeholder="${kind === 'count' ? '30' : '500'}">${unit}</div></div>
+      <div><label for="q${it.id}">묶음 수</label><input id="q${it.id}" data-f="qty" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="extra">
+      <div class="promo">${['none', '1+1', '2+1'].map(p => `<button type="button" data-promo="${p}" aria-pressed="${p === it.promo}">${p === 'none' ? '없음' : p}</button>`).join('')}</div>
+      <div class="ship"><label for="h${it.id}">배송비</label><input id="h${it.id}" data-f="ship" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    </div>
+  </section>`;
+}
+
+function render() {
+  $('list').innerHTML = items.map(cardHtml).join('');
+  // values are assigned as properties so typed text is never parsed as HTML
+  $('list').querySelectorAll('.card').forEach((card, i) => {
+    card.querySelectorAll('input').forEach(el => el.value = items[i][el.dataset.f]);
+  });
+  update();
+}
+
+function update() {
+  const rows = compare(items, kind);
+  const enough = rows.length >= 2;
+  const allSame = enough && rows.every(r => r.best);
+  $('list').querySelectorAll('.card').forEach((card, i) => {
+    const r = rows.find(x => x.index === i);
+    const wins = !!(enough && !allSame && r && r.best);
+    card.classList.toggle('best', wins);
+    card.querySelector('.badge').textContent = !(enough && r) || wins ? '' : allSame ? '가격이 같아요' : pct(r.diffPct) + ' 비싸요';
+    const next = rows.find(x => !x.best);
+    card.querySelector('.save').textContent = wins
+      ? `${letter(next.index)}보다 ${baseLabel()} ${saved(next.per - r.per)} 아껴요 (${pct((next.per - r.per) / next.per * 100)} 저렴)`
+      : '';
+    card.querySelector('.per').textContent = r ? `${baseLabel()} ${money(r.per)}` : '';
+  });
+
+  // the color band is visual, so say the outcome for screen readers too
+  const text = !enough ? '' : allSame ? '가격이 같아요' : `${rows.filter(r => r.best).map(r => letter(r.index)).join(', ')}가 개이득!`;
+  if ($('result').textContent !== text) $('result').textContent = text;
+}
+
+const itemOf = el => items.find(it => it.id === Number(el.closest('.card').dataset.id));
+const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+
+$('list').addEventListener('input', e => {
+  itemOf(e.target)[e.target.dataset.f] = e.target.value;
+  update();
+});
+
+$('list').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  if (btn.classList.contains('del')) {
+    const gone = itemOf(btn);
+    items = items.filter(it => it !== gone);
+    render();
+  } else if (btn.dataset.promo) {
+    itemOf(btn).promo = btn.dataset.promo;
+    press(btn.parentNode, btn);
+    update();
+  }
+});
+
+$('kind').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn || btn.dataset.kind === kind) return;
+  kind = btn.dataset.kind;
+  press($('kind'), btn);
+  $('countUnit').hidden = kind !== 'count';
+  // amounts of another kind mean something else, so clear them but keep prices
+  items.forEach(it => { it.size = ''; it.unit = Object.keys(UNITS[kind])[0]; });
+  render();
+});
+
+$('countUnit').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  countUnit = btn.dataset.unit;
+  press($('countUnit'), btn);
+  render();
+});
+
+$('add').addEventListener('click', () => {
+  items.push(newItem());
+  render();
+  const last = $('list').lastElementChild;
+  last.querySelector('input').focus({ preventScroll: true });
+  last.scrollIntoView({ block: 'center' });
+});
+
+$('reset').addEventListener('click', () => {
+  items = [newItem(), newItem()];
+  render();
+  window.scrollTo(0, 0);
+});
+
+items = [newItem(), newItem()];
+render();
+</script>
+</body>
+</html>
